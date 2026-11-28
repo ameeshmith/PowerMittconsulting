@@ -27,59 +27,6 @@
   height: 2px;
 }
 
-/* ── Manifesto band (Home) ── */
-.home-manifesto {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(5rem, 11vw, 9rem) 0;
-  background:
-    radial-gradient(ellipse 70% 90% at 85% 10%, rgba(20, 184, 166, 0.14), transparent 60%),
-    radial-gradient(ellipse 60% 80% at 10% 100%, rgba(42, 91, 215, 0.2), transparent 65%),
-    linear-gradient(160deg, #081426 0%, #0A1D36 55%, #08202A 100%);
-  color: #F8FAFC;
-  isolation: isolate;
-}
-
-.home-manifesto__mark {
-  position: absolute;
-  right: -6%;
-  top: 50%;
-  width: clamp(320px, 46vw, 640px);
-  margin-top: calc(clamp(320px, 46vw, 640px) / -2);
-  opacity: 0.32;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.home-manifesto__inner {
-  position: relative;
-  z-index: 1;
-  max-width: 880px;
-}
-
-.home-manifesto__statement {
-  font-family: var(--font-heading);
-  font-size: clamp(2.35rem, 5.4vw, 4.4rem);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  color: #FFFFFF !important;
-  margin: 0 0 1.75rem;
-  text-wrap: balance;
-}
-
-.home-manifesto__statement span {
-  color: rgba(226, 232, 240, 0.5);
-}
-
-.home-manifesto__note {
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: rgba(203, 213, 225, 0.8);
-  margin: 0;
-  max-width: 46ch;
-}
-
 /* ── Branded loader ── */
 .brand-mark--draw path {
   stroke-dasharray: 1;
@@ -114,10 +61,6 @@
 }
 
 @media (max-width: 768px) {
-  .home-manifesto__mark {
-    right: -30%;
-    opacity: 0.2;
-  }
 
   .footer__mark {
     right: -8%;
