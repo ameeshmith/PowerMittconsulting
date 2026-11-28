@@ -65,7 +65,13 @@ export default function Motion() {
         const rect = frame.getBoundingClientRect();
         if (rect.bottom < 0 || rect.top > vh) return;
         const speed = parseFloat(el.dataset.parallax) || 0.12;
-        el.style.setProperty('--parallax-y', `${(-rect.top * speed).toFixed(1)}px`);
+        // Default: measured from the top edge (heroes that start at the page top).
+        // data-parallax-center: measured from the viewport centre (mid-page bands),
+        // so travel is symmetrical as the band crosses the screen.
+        const delta = el.hasAttribute('data-parallax-center')
+          ? rect.top + rect.height / 2 - vh / 2
+          : rect.top;
+        el.style.setProperty('--parallax-y', `${(-delta * speed).toFixed(1)}px`);
       });
     };
     function requestParallax() {
