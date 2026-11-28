@@ -401,7 +401,7 @@ export default function PowerSystems() {
 
                 <div className="pss-card__body">
                   <div className="pss-card__content">
-                    <h3 className="pss-card__title">Load Flow &amp; Network Modeling</h3>
+                    <h3 className="pss-card__title">Load Flow &amp; Network Modelling</h3>
                     <p className="pss-card__desc">Analyse power flow and network performance to ensure reliable and efficient operation.</p>
                   </div>
                   <div className="pss-card__visual">
