@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.web3forms.com https://*.api.sanity.io https://*.apicdn.sanity.io; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
@@ -10,10 +11,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="J9f4CnFxJKsTeixLp0fFX4XYt-DNd0TzgIwszSAd15k" />
 
-    <!-- Security & Hardening Meta Tags (OWASP A05) -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <!-- Security: the Content-Security-Policy meta tag is injected at build time (see vite.config.js). -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://api.web3forms.com https://*.api.sanity.io; frame-ancestors 'none';" />
 
     <title>Contact Us | PowerMitt Consulting</title>
     <meta name="description" content="Get in touch with PowerMitt Consulting for specialist electrical power systems engineering, technical advisory, and project inquiries in Perth and across Australia." />
@@ -33,34 +32,11 @@
     <meta name="twitter:description" content="Get in touch with PowerMitt Consulting for specialist electrical power systems engineering, technical advisory, and project inquiries in Perth and across Australia." />
     <meta name="twitter:image" content="https://powermitt.com.au/assets/images/og-preview.jpg" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="/assets/images/hero-modern-skyline.jpg" fetchpriority="high">
-    <script type="text/javascript">
-      // Redirect legacy github.io domain to canonical custom domain
-      (function(l) {
-        if (l.hostname === 'ameeshmith.github.io') {
-          var subPath = l.pathname.replace(/^\/PowerMittconsulting\/?/, '/');
-          l.replace('https://powermitt.com.au' + subPath + l.search + l.hash);
-          return;
-        }
-        // Single Page Apps for GitHub Pages
-        // MIT License https://github.com/rafgraph/spa-github-pages
-        if (l.search[1] === '/' ) {
-          var decoded = l.search.slice(1).split('&').map(function(s) { 
-            return s.replace(/~and~/g, '&');
-          });
-          var basePath = l.pathname.endsWith('/') ? l.pathname.slice(0, -1) : l.pathname;
-          var routePath = decoded[0].startsWith('/') ? decoded[0] : '/' + decoded[0];
-          var query = decoded.slice(1).join('&');
-          window.history.replaceState(null, null, basePath + routePath + (query ? '?' + query : '') + l.hash);
-        }
-      }(window.location))
-    </script>
-    <script type="module" crossorigin src="/assets/index-DoTh_9vl.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJPh7Qq1.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-Cl8h_lko.css">
+    <script src="/spa-redirect.js"></script>
+    <script type="module" crossorigin src="/assets/index-CZU2gpmL.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-D7nIDH5M.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-LeJciT6e.css">
       <meta property="og:url" content="https://powermitt.com.au/contact" />
   
     <link rel="canonical" href="https://powermitt.com.au/contact" />
