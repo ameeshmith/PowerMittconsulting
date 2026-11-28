@@ -66,6 +66,9 @@ export default function SpecExplorer({ title, items }) {
         <h3 className="sx__title" data-reveal="up">{title}</h3>
 
         <div className="sx__diagram" data-reveal="fade">
+          {['tl', 'tr', 'bl', 'br'].map((c) => (
+            <i key={c} className={`sx__corner sx__corner--${c}`} aria-hidden="true" />
+          ))}
           <svg className="sx__lines" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={W} y2="0">
