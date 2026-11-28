@@ -1,4 +1,5 @@
 import SEO from '../../components/SEO/SEO';
+import StoryIntro from '../../components/IndustryStory/StoryIntro';
 import Hero from '../../components/Hero/Hero';
 import SectionHeader from '../../components/SectionHeader/SectionHeader';
 import CTABanner from '../../components/CTABanner/CTABanner';
@@ -18,36 +19,18 @@ export default function IndustrialInfrastructure() {
         bgImage="/assets/images/industrial-infra-hero.jpg"
         label="Services / Industrial & Mining Infrastructure"
         title="Industrial & Mining Infrastructure"
-        subtitle="Electrical infrastructure engineering for mining, processing, and heavy industrial facilities — including underground mining systems, HV/LV distribution, and infrastructure upgrades."
+        subtitle="Electrical infrastructure engineering for mining, processing, and heavy industrial facilities, including underground mining systems, HV/LV distribution, and infrastructure upgrades."
       />
 
       {/* Section 1: Overview */}
-      <section>
-        <div className="container">
-          <div className="service-detail__intro">
-            <div className="service-detail__intro-text">
-              <span className="label">Overview</span>
-              <h2>Electrical Infrastructure for Industrial Operations</h2>
-              <hr className="divider" />
-              <p>Industrial and mining operations depend on reliable, well-designed electrical infrastructure. From primary HV distribution networks through to individual motor control centres, the electrical infrastructure underpins every aspect of operational performance.</p>
-              <p>PowerMitt provides specialist electrical infrastructure engineering for mining operations, mineral processing plants, and heavy industrial facilities. Our experience covers surface and underground mining electrical systems, brownfield modifications, infrastructure upgrades, and new-build projects — always focused on reliability, maintainability, and operational practicality.</p>
-            </div>
-            <div className="service-detail__sidebar">
-              <h4>Infrastructure Systems</h4>
-              <ul>
-                <li>HV Distribution Networks</li>
-                <li>LV Distribution Systems</li>
-                <li>Substations</li>
-                <li>Motor Control Centres</li>
-                <li>Switchboards</li>
-                <li>SCADA & Control Systems</li>
-                <li>Communication Networks</li>
-                <li>Earthing & Lightning Protection</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      <StoryIntro
+        heading="Electrical Infrastructure for Industrial Operations"
+        paragraphs={[
+          "Industrial and mining operations depend on reliable, well-designed electrical infrastructure. From primary HV distribution networks through to individual motor control centres, the electrical infrastructure underpins every aspect of operational performance.",
+          "PowerMitt provides specialist electrical infrastructure engineering for mining operations, mineral processing plants, and heavy industrial facilities. Our experience covers surface and underground mining electrical systems, brownfield modifications, infrastructure upgrades, and new-build projects, always focused on reliability, maintainability, and operational practicality.",
+        ]}
+        also={{ label: "Also covers", items: ["Earthing & Lightning Protection"] }}
+      />
 
       {/* Section 2: Distribution & Equipment Capabilities */}
       <section className="section--ice">

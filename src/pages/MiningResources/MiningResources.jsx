@@ -17,7 +17,6 @@ export default function MiningResources() {
       />
 
       <IndustryStory
-        slug="/industries/mining-resources"
         heading="Specialist Electrical & Infrastructure Engineering"
         paragraphs={[
           'PowerMitt provides specialist electrical and infrastructure engineering services to the mining and resources sector, supporting both greenfield developments and brownfield expansion projects.',
@@ -36,7 +35,6 @@ export default function MiningResources() {
           { label: 'HV Submissions & Audits', icon: 'Shield' },
           { label: 'Substations & Switchyards', icon: 'CircuitBoard' },
         ]}
-        projectIds={['mining-infrastructure-waio', 'underground-mine-dewatering-nickel']}
       />
 
       <CTABanner title="Have a Mining Project?" subtitle="Talk to us about your mining electrical engineering requirements." />

@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO/SEO';
+import StoryIntro from '../../components/IndustryStory/StoryIntro';
 import Hero from '../../components/Hero/Hero';
 import SectionHeader from '../../components/SectionHeader/SectionHeader';
 import CTABanner from '../../components/CTABanner/CTABanner';
@@ -353,36 +354,14 @@ export default function PowerSystems() {
       />
 
       {/* Introduction */}
-      <section>
-        <div className="container">
-          <div className="service-detail__intro">
-            <div className="service-detail__intro-text" data-reveal="up">
-              <span className="label">Overview</span>
-              <h2>Power System Engineering Expertise</h2>
-              <hr className="divider" data-reveal="draw" />
-              <p>
-                PowerMitt provides specialist electrical power system engineering services for complex industrial, mining, energy, and infrastructure projects. Our capabilities cover the full spectrum of power system engineering, from early-stage studies and concept development through to detailed design, equipment specification, and commissioning support.
-              </p>
-              <p>
-                We deliver technically rigorous power system analysis and design solutions that address the real challenges of industrial power systems, including high-fault-level networks, large motor loads, complex protection schemes, and grid integration requirements.
-              </p>
-            </div>
-            <div className="service-detail__sidebar" data-reveal="up" style={{ '--reveal-delay': '150ms' }}>
-              <h4>Key Technologies</h4>
-              <ul>
-                <li>HV/LV Switchgear</li>
-                <li>Transformers</li>
-                <li>Motor Control Centres</li>
-                <li>Protection Relays</li>
-                <li>SCADA Systems</li>
-                <li>Power Quality Equipment</li>
-                <li>Generation Systems</li>
-                <li>Grid Connection Equipment</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      <StoryIntro
+        heading="Power System Engineering Expertise"
+        paragraphs={[
+          "PowerMitt provides specialist electrical power system engineering services for complex industrial, mining, energy, and infrastructure projects. Our capabilities cover the full spectrum of power system engineering, from early-stage studies and concept development through to detailed design, equipment specification, and commissioning support.",
+          "We deliver technically rigorous power system analysis and design solutions that address the real challenges of industrial power systems, including high-fault-level networks, large motor loads, complex protection schemes, and grid integration requirements.",
+        ]}
+        also={{ label: "Key technologies", items: ["HV/LV Switchgear", "Transformers", "Motor Control Centres", "Protection Relays", "SCADA Systems", "Power Quality Equipment", "Generation Systems", "Grid Connection Equipment"] }}
+      />
 
       {/* Redesigned Power System Studies Section: Hub & Schematic Grid */}
       <section className="pss-section" id="power-system-studies" aria-label="Power System Studies Hub">

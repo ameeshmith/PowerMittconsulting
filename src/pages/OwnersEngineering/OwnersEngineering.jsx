@@ -1,4 +1,5 @@
 import SEO from '../../components/SEO/SEO';
+import StoryIntro from '../../components/IndustryStory/StoryIntro';
 import Hero from '../../components/Hero/Hero';
 import SectionHeader from '../../components/SectionHeader/SectionHeader';
 import CTABanner from '../../components/CTABanner/CTABanner';
@@ -18,34 +19,17 @@ export default function OwnersEngineering() {
         bgImage="/assets/images/owners-engineering-hero.jpg"
         label="Services / Owner's Engineering"
         title="Owner's Engineering"
-        subtitle="Independent technical advisory services for asset owners — providing due diligence, design verification, vendor evaluation, and project execution support."
+        subtitle="Independent technical advisory services for asset owners, providing due diligence, design verification, vendor evaluation, and project execution support."
       />
 
       {/* Section 1: Overview */}
-      <section>
-        <div className="container">
-          <div className="service-detail__intro">
-            <div className="service-detail__intro-text">
-              <span className="label">Overview</span>
-              <h2>Independent Technical Advisory</h2>
-              <hr className="divider" />
-              <p>Asset owners need independent technical expertise to protect their interests during project development and execution. Whether evaluating a potential investment, reviewing a contractor's design, or overseeing construction and commissioning — having an independent engineer on your side ensures technical risks are identified and managed.</p>
-              <p>PowerMitt provides Owner's Engineer services, acting as a trusted technical advisor. We are independent of equipment vendors, contractors, and developers — ensuring our recommendations are objective and aligned solely with our client's interests.</p>
-            </div>
-            <div className="service-detail__sidebar">
-              <h4>Our Position</h4>
-              <ul>
-                <li>Independent of vendors</li>
-                <li>Independent of contractors</li>
-                <li>Independent of developers</li>
-                <li>Objective technical advice</li>
-                <li>Aligned with owner interests</li>
-                <li>Commercially aware</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      <StoryIntro
+        heading="Independent Technical Advisory"
+        paragraphs={[
+          "Asset owners need independent technical expertise to protect their interests during project development and execution. Whether evaluating a potential investment, reviewing a contractor's design, or overseeing construction and commissioning, having an independent engineer on your side ensures technical risks are identified and managed.",
+          "PowerMitt provides Owner's Engineer services, acting as a trusted technical advisor. We are independent of equipment vendors, contractors, and developers, ensuring our recommendations are objective and aligned solely with our client's interests.",
+        ]}
+      />
 
       {/* Section 2: Owner's Engineering Capabilities */}
       <section className="section--ice">

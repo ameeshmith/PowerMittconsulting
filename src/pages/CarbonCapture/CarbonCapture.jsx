@@ -4,6 +4,7 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import SEO from '../../components/SEO/SEO';
+import StoryIntro from '../../components/IndustryStory/StoryIntro';
 import Hero from '../../components/Hero/Hero';
 import SectionHeader from '../../components/SectionHeader/SectionHeader';
 import CTABanner from '../../components/CTABanner/CTABanner';
@@ -23,33 +24,19 @@ export default function CarbonCapture() {
         bgImage="/assets/images/carbon-capture-bg.jpg"
         label="Services / Carbon Capture & Storage"
         title="Carbon Capture & Storage Engineering"
-        subtitle="Specialist electrical engineering supporting CCS projects — from large compressor drive systems and grid connections through to FEED and detailed design."
+        subtitle="Specialist electrical engineering supporting CCS projects, from large compressor drive systems and grid connections through to FEED and detailed design."
+      />
+
+      <StoryIntro
+        heading="CCS Electrical Engineering Services"
+        paragraphs={[
+          "Carbon Capture and Storage (CCS) projects present significant electrical engineering challenges. The high power demands of CO₂ compression systems, the requirement for reliable grid connections, and the complexity of integrating CCS facilities with existing industrial infrastructure all require specialist electrical power system expertise.",
+          "PowerMitt provides electrical engineering support for CCS projects across all phases, from early-stage technical evaluation and FEED through to detailed design. Our focus is on the practical electrical engineering challenges of making CCS work within real industrial power system constraints.",
+        ]}
       />
 
       <section>
         <div className="container">
-          <div className="service-detail__intro">
-            <div className="service-detail__intro-text">
-              <span className="label">Overview</span>
-              <h2>CCS Electrical Engineering Services</h2>
-              <hr className="divider" />
-              <p className="text-justify leading-relaxed">Carbon Capture and Storage (CCS) projects present significant electrical engineering challenges. The high power demands of CO₂ compression systems, the requirement for reliable grid connections, and the complexity of integrating CCS facilities with existing industrial infrastructure all require specialist electrical power system expertise.</p>
-              <p className="text-justify leading-relaxed">PowerMitt provides electrical engineering support for CCS projects across all phases — from early-stage technical evaluation and FEED through to detailed design. Our focus is on the practical electrical engineering challenges of making CCS work within real industrial power system constraints.</p>
-            </div>
-            <div className="service-detail__sidebar">
-              <h4>Key Challenges</h4>
-              <ul>
-                <li>High-power compressor drive systems</li>
-                <li>Grid connection capacity requirements</li>
-                <li>Large motor starting & VSD selection</li>
-                <li>Electrical infrastructure augmentation</li>
-                <li>Power system stability</li>
-                <li>Equipment qualification</li>
-                <li>Utility interface coordination</li>
-              </ul>
-            </div>
-          </div>
-
           {/* Capabilities Section — Asymmetric Bento Grid */}
           <div id="layout-asymmetric" className="mt-12">
             {/* Bento Grid Arrangement */}

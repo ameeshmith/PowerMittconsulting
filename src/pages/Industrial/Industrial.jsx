@@ -11,7 +11,6 @@ export default function Industrial() {
       <Hero variant="industry" bgImage="/assets/images/industrial-infra-hero.jpg" label="Industries / Industrial Infrastructure" title="Industrial Infrastructure" subtitle="Electrical infrastructure engineering for manufacturing, water treatment, heavy industry, and critical infrastructure projects, focused on reliability, efficiency, and modernisation." />
 
       <IndustryStory
-        slug="/industries/industrial"
         heading="Electrical Infrastructure for Industry"
         paragraphs={[
           'Industrial infrastructure projects, from manufacturing facilities and water treatment plants to heavy industrial operations, require reliable, well-designed electrical power systems. As operational demands increase and sustainability requirements tighten, many facilities face the dual challenge of modernising ageing infrastructure while improving energy efficiency.',
@@ -26,7 +25,6 @@ export default function Industrial() {
           { label: 'Food & beverage processing', icon: 'Building2' },
           { label: 'Port and logistics infrastructure', icon: 'HardHat' },
         ]}
-        projectIds={['ccs-electrical-infrastructure']}
       />
 
       <CTABanner title="Have an Industrial Project?" subtitle="Talk to us about your infrastructure engineering requirements." />

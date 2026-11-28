@@ -17,7 +17,6 @@ export default function OilGas() {
       />
 
       <IndustryStory
-        slug="/industries/oil-gas"
         heading="Practical Offshore Electrical Engineering"
         paragraphs={[
           'PowerMitt Consulting brings practical offshore electrical engineering experience gained through support of major offshore developments and modifications in Australia and internationally.',
@@ -34,7 +33,6 @@ export default function OilGas() {
           { label: 'RAM improvement initiatives', icon: 'Shield' },
           { label: 'Decarbonisation & renewables', icon: 'Leaf' },
         ]}
-        projectIds={['offshore-electrification-bess']}
       />
 
       <CTABanner title="Have an Oil & Gas Project?" subtitle="Talk to us about your electrical engineering requirements." />

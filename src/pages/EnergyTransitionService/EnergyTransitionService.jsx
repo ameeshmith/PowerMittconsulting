@@ -1,5 +1,6 @@
 import { Factory, Zap, Sun } from 'lucide-react';
 import SEO from '../../components/SEO/SEO';
+import StoryIntro from '../../components/IndustryStory/StoryIntro';
 import Hero from '../../components/Hero/Hero';
 import SectionHeader from '../../components/SectionHeader/SectionHeader';
 import CTABanner from '../../components/CTABanner/CTABanner';
@@ -303,40 +304,18 @@ export default function EnergyTransitionService() {
         bgImage="/assets/images/renewable-bess-bg.jpg"
         label="Services / Renewable Energy & Decarbonisation"
         title="Renewable Energy & Decarbonisation"
-        subtitle="Practical engineering solutions for renewable integration, energy storage, electrification, and industrial decarbonisation — working within the constraints of real power systems."
+        subtitle="Practical engineering solutions for renewable integration, energy storage, electrification, and industrial decarbonisation, working within the constraints of real power systems."
       />
 
       {/* Overview Section */}
-      <section>
-        <div className="container">
-          <div className="service-detail__intro">
-            <div className="service-detail__intro-text">
-              <span className="label label--teal">Overview</span>
-              <h2>Engineering the Energy Transition</h2>
-              <hr className="divider" />
-              <p>
-                The energy transition presents both opportunity and complexity for industrial operators. Integrating renewable energy, battery storage, hydrogen, and electrification technologies into existing industrial power systems requires specialist engineering expertise that understands both the new technologies and the existing infrastructure they must connect to.
-              </p>
-              <p>
-                PowerMitt provides practical energy transition engineering services that bridge the gap between sustainability ambitions and operational reality. We help clients develop technically robust, implementable strategies for decarbonising their operations.
-              </p>
-            </div>
-            <div className="service-detail__sidebar">
-              <h4>Capabilities</h4>
-              <ul>
-                <li>Renewable integration studies</li>
-                <li>BESS engineering &amp; sizing</li>
-                <li>Green power import strategies</li>
-                <li>Hydrogen infrastructure</li>
-                <li>Industrial electrification</li>
-                <li>Net-zero pathway development</li>
-                <li>Carbon footprint reduction</li>
-                <li>Energy transition studies</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      <StoryIntro
+        heading="Engineering the Energy Transition"
+        paragraphs={[
+          "The energy transition presents both opportunity and complexity for industrial operators. Integrating renewable energy, battery storage, hydrogen, and electrification technologies into existing industrial power systems requires specialist engineering expertise that understands both the new technologies and the existing infrastructure they must connect to.",
+          "PowerMitt provides practical energy transition engineering services that bridge the gap between sustainability ambitions and operational reality. We help clients develop technically robust, implementable strategies for decarbonising their operations.",
+        ]}
+        also={{ label: "Also covers", items: ["Green power import strategies", "Carbon footprint reduction", "Energy transition studies"] }}
+      />
 
       {/* Redesigned Energy Transition Technologies Section */}
       <section className="et-tech-section" id="energy-transition-technologies" aria-label="Energy Transition Technologies">

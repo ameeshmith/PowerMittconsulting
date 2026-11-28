@@ -17,7 +17,6 @@ export default function EnergyUtilities() {
       />
 
       <IndustryStory
-        slug="/industries/energy-utilities"
         heading="Utility & Power Industry Experience"
         paragraphs={[
           "PowerMitt's leadership team combines several decades of experience across utility, power generation, transmission, distribution, industrial, grid management and renewable energy sectors.",
@@ -36,7 +35,6 @@ export default function EnergyUtilities() {
           { label: 'AEMO / WEM Grid Compliance', icon: 'Shield' },
           { label: 'EPC Support & Optimised Solutions', icon: 'Settings' },
         ]}
-        projectIds={['green-power-import-hvdc', 'dynamic-power-modelling-digital-twins']}
       />
 
       <CTABanner title="Have an Energy Project?" subtitle="Talk to us about your grid connection or renewable energy requirements." variant="teal" />
