@@ -26,13 +26,13 @@ export default function OilGas() {
         ]}
         listTitle="Offshore Specialisations"
         items={[
-          'Normal Unattended Facilities (NUF)',
-          'Offshore processing & utilities',
-          'Brownfield life extension',
-          'Gas compression drives & export',
-          'Power generation & distribution',
-          'RAM improvement initiatives',
-          'Decarbonisation & renewables',
+          { label: 'Normal Unattended Facilities (NUF)', icon: 'CircuitBoard' },
+          { label: 'Offshore processing & utilities', icon: 'Factory' },
+          { label: 'Brownfield life extension', icon: 'Wrench' },
+          { label: 'Gas compression drives & export', icon: 'Settings' },
+          { label: 'Power generation & distribution', icon: 'Zap' },
+          { label: 'RAM improvement initiatives', icon: 'Shield' },
+          { label: 'Decarbonisation & renewables', icon: 'Leaf' },
         ]}
         projectIds={['offshore-electrification-bess']}
       />

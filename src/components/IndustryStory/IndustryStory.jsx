@@ -3,6 +3,8 @@ import { ArrowRight } from 'lucide-react';
 import { industries } from '../../data/industries';
 import { projects } from '../../data/projects';
 import { getAssetUrl } from '../../utils/assetPath';
+import ReadLead from './ReadLead';
+import SpecExplorer from './SpecExplorer';
 import './IndustryStory.css';
 
 /**
@@ -35,7 +37,7 @@ export default function IndustryStory({
               <hr className="divider" data-reveal="draw" />
             </div>
             <div className="istory-intro__body">
-              <p className="istory-intro__lead" data-reveal="up">{lead}</p>
+              <ReadLead className="istory-intro__lead" text={lead} />
               {rest.map((text, i) => (
                 <p key={i} data-reveal="up" style={{ '--reveal-delay': `${(i + 1) * 90}ms` }}>
                   {text}
@@ -46,21 +48,8 @@ export default function IndustryStory({
         </div>
       </section>
 
-      {/* 2. Specialisations as a compact ruled list */}
-      <section className="istory-spec">
-        <div className="container">
-          <div className="istory-spec__grid">
-            <h3 className="istory-spec__title" data-reveal="up">{listTitle}</h3>
-            <ul className="istory-spec__list" data-reveal="stagger">
-              {items.map((item) => (
-                <li key={item} className="istory-spec__row">
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      {/* 2. Specialisations as an interactive single-line diagram */}
+      <SpecExplorer title={listTitle} items={items} />
 
       {/* 3. Related projects, straight from the Projects data */}
       {related.length > 0 && (
