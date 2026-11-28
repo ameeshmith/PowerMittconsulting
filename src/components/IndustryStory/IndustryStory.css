@@ -39,6 +39,11 @@
   margin: 0 0 2rem;
 }
 
+.istory-intro__body strong {
+  color: #0F172A;
+  font-weight: 700;
+}
+
 .istory-intro__body p:not(.istory-intro__lead) {
   font-size: 1.0625rem;
   line-height: 1.75;
