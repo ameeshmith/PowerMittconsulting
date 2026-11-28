@@ -47,32 +47,9 @@
   max-width: 62ch;
 }
 
-/* ── 2. Photo band ── */
-.istory-band {
-  position: relative;
-  height: clamp(240px, 42vh, 460px);
-  overflow: hidden;
-  background: #0A0D14;
-}
-
-.istory-band__img {
-  position: absolute;
-  inset: -12% 0;
-  background-size: cover;
-  background-position: center;
-}
-
-.istory-band::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(8, 12, 20, 0.25) 0%, rgba(8, 12, 20, 0) 40%, rgba(8, 12, 20, 0.25) 100%);
-  pointer-events: none;
-}
-
-/* ── 3. Specialisations: ruled list ── */
+/* ── 2. Specialisations: compact two-column ruled list ── */
 .istory-spec {
-  padding: clamp(4rem, 8vw, 7rem) 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(3rem, 6vw, 5rem);
   background: var(--color-body-bg);
 }
 
@@ -96,15 +73,18 @@
   list-style: none;
   margin: 0;
   padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3vw, 2.5rem);
   border-top: 1px solid #CBD5E1;
 }
 
 .istory-spec__row {
   position: relative;
-  padding: 1.15rem 0;
+  padding: 0.8rem 0;
   border-bottom: 1px solid #CBD5E1;
   font-family: var(--font-heading);
-  font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+  font-size: clamp(1rem, 1.25vw, 1.0625rem);
   font-weight: 600;
   letter-spacing: -0.015em;
   color: #0F172A;
@@ -140,9 +120,9 @@
   }
 }
 
-/* ── 4. Related projects ── */
+/* ── 3. Related projects ── */
 .istory-work {
-  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
   background: #FFFFFF;
   border-top: 1px solid #E2E8F0;
 }
@@ -152,7 +132,7 @@
   font-weight: 800;
   letter-spacing: -0.025em;
   color: #0F172A;
-  margin: 0 0 2rem;
+  margin: 0 0 1.5rem;
 }
 
 .istory-work__grid {
@@ -168,7 +148,7 @@
 /* One project: image and text side by side instead of half an empty row. */
 .istory-work__grid--single .istory-work__card {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: center;
   gap: clamp(1.5rem, 4vw, 4rem);
 }
@@ -243,7 +223,7 @@
   }
 }
 
-/* ── 5. Next sector ── */
+/* ── 4. Next sector ── */
 .istory-next {
   position: relative;
   padding: 0;
@@ -254,7 +234,7 @@
   position: relative;
   display: block;
   overflow: hidden;
-  padding: clamp(4rem, 9vw, 7.5rem) 0;
+  padding: clamp(3rem, 6vw, 5rem) 0;
   color: #FFFFFF;
   text-decoration: none;
   isolation: isolate;
@@ -334,6 +314,10 @@
 
   .istory-intro__head {
     position: static;
+  }
+
+  .istory-spec__list {
+    grid-template-columns: 1fr;
   }
 
   .istory-work__grid {

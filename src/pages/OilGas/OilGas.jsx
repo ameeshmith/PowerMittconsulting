@@ -34,7 +34,6 @@ export default function OilGas() {
           'RAM improvement initiatives',
           'Decarbonisation & renewables',
         ]}
-        bandImage="/assets/images/carbon-capture-bg.jpg"
         projectIds={['offshore-electrification-bess']}
       />
 

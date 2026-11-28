@@ -8,7 +8,7 @@ import './IndustryStory.css';
 /**
  * Shared body for the four industry pages. All words come from the page that
  * mounts it (and from the existing industries / projects data); this component
- * only stages them: statement lead, sticky heading, photo band, ruled
+ * only stages them: statement lead, sticky heading, ruled
  * specialisations, related projects, and a next-sector ending.
  */
 export default function IndustryStory({
@@ -17,7 +17,6 @@ export default function IndustryStory({
   paragraphs,
   listTitle,
   items,
-  bandImage,
   projectIds = [],
 }) {
   const [lead, ...rest] = paragraphs;
@@ -47,19 +46,7 @@ export default function IndustryStory({
         </div>
       </section>
 
-      {/* 2. Photo band: a second photograph that drifts against the scroll */}
-      {bandImage && (
-        <div className="istory-band" aria-hidden="true">
-          <div
-            className="istory-band__img"
-            data-parallax="0.1"
-            data-parallax-center
-            style={{ backgroundImage: `url(${getAssetUrl(bandImage)})` }}
-          />
-        </div>
-      )}
-
-      {/* 3. Specialisations as a ruled list */}
+      {/* 2. Specialisations as a compact ruled list */}
       <section className="istory-spec">
         <div className="container">
           <div className="istory-spec__grid">
@@ -75,7 +62,7 @@ export default function IndustryStory({
         </div>
       </section>
 
-      {/* 4. Related projects, straight from the Projects data */}
+      {/* 3. Related projects, straight from the Projects data */}
       {related.length > 0 && (
         <section className="istory-work">
           <div className="container">
@@ -100,7 +87,7 @@ export default function IndustryStory({
         </section>
       )}
 
-      {/* 5. Next sector: the page ends by pointing somewhere */}
+      {/* 4. Next sector: the page ends by pointing somewhere */}
       <section className="istory-next" aria-label="Next sector">
         <Link to={next.slug} className="istory-next__link">
           <div
