@@ -40,7 +40,7 @@ export const industries = [
     title: 'Mining & Resources',
     slug: '/industries/mining-resources',
     bgImage: '/assets/images/mining-bg.jpg',
-    shortDescription: 'Specialist electrical and infrastructure engineering for greenfield developments and brownfield expansions — with proven delivery supporting major iron ore operations.',
+    shortDescription: 'Specialist electrical and infrastructure engineering for greenfield developments and brownfield expansions, with proven delivery supporting major iron ore operations.',
     description: 'PowerMitt provides specialist electrical and infrastructure engineering services to the mining and resources sector, supporting both greenfield developments and brownfield expansion projects. Our team has extensive experience supporting major mining clients, including technical advisory, design management, engineering coordination and project delivery support.',
     challenges: [
       'High-power dynamic loads for crushers, mills, conveyors, and heavy processing plants',

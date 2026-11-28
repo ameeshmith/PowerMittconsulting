@@ -12,13 +12,13 @@ export default function OilGas() {
         bgImage="/assets/images/oil-rig-bg.jpg"
         label="Industries / Offshore Oil & Gas"
         title="Offshore Oil & Gas"
-        subtitle="Practical offshore electrical engineering experience gained through support of major offshore developments and modifications in Australia and internationally — delivering robust, fit-for-purpose solutions."
+        subtitle="Practical offshore electrical engineering experience gained through support of major offshore developments and modifications in Australia and internationally, delivering robust, fit-for-purpose solutions."
       />
 
       <section>
         <div className="container">
           <div className="service-detail__intro">
-            <div className="service-detail__intro-text">
+            <div className="service-detail__intro-text" data-reveal="up">
               <span className="label">Offshore Capability</span>
               <h2>Practical Offshore Electrical Engineering</h2>
               <hr className="divider" />
@@ -32,7 +32,7 @@ export default function OilGas() {
                 Recent experience includes engineering support associated with offshore developments including power system integration studies, electrical infrastructure assessments, switchgear and transformer evaluations, utility system optimisation, renewable integration concepts and decarbonisation opportunities.
               </p>
             </div>
-            <div className="service-detail__sidebar">
+            <div className="service-detail__sidebar" data-reveal="up" style={{ '--reveal-delay': '150ms' }}>
               <h4>Offshore Specialisations</h4>
               <ul>
                 <li>Normal Unattended Facilities (NUF)</li>

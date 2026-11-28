@@ -70,7 +70,7 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p>© {new Date().getFullYear()} PowerMitt Consulting Pty Ltd. All rights reserved.</p>
-          <p className="footer__subtext">Specialist Power Systems Consultancy — Perth, WA</p>
+          <p className="footer__subtext">Specialist Power Systems Consultancy · Perth, WA</p>
         </div>
       </div>
     </footer>

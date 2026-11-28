@@ -153,6 +153,11 @@ a.footer__contact-item:hover {
   color: rgba(255, 255, 255, 0.65);
 }
 
+.footer__bottom p {
+  color: rgba(255, 255, 255, 0.62);
+  margin: 0;
+}
+
 .footer__subtext {
   color: rgba(255, 255, 255, 0.5);
   font-size: 12px;

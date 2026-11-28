@@ -6,9 +6,9 @@
 .service-detail__intro {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: var(--space-10, 2.5rem);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
   align-items: start;
-  padding: 2.5rem 0 1.25rem 0;
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(1.5rem, 3vw, 2.5rem) 0;
 }
 
 .service-detail__intro-text h2 {

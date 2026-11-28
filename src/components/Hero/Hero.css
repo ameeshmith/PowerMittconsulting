@@ -10,27 +10,41 @@
   position: relative;
   background-color: #0A0D14;
   color: #FFFFFF;
-  padding: 8.5rem 0 4.5rem;
+  min-height: clamp(440px, 62vh, 620px);
+  display: flex;
+  align-items: flex-end;
+  padding: 9rem 0 4.5rem;
   overflow: hidden;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  isolation: isolate;
+}
+
+/* Photo plane: shown at full strength, drifting slower than the page. */
+.hero-soe-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .hero-soe-bg {
   position: absolute;
-  inset: 0;
+  inset: -6% 0;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.25;
-  filter: grayscale(80%) contrast(1.15) brightness(0.9);
-  pointer-events: none;
-  z-index: 0;
+  filter: saturate(0.92) contrast(1.04);
 }
 
+/* Scrim only where the copy sits: a column on the left plus a floor under it.
+   The right side of the photograph stays untouched. */
 .hero-soe-bg-overlay {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 40% 30%, rgba(10, 13, 20, 0.70) 0%, rgba(10, 13, 20, 0.95) 100%);
+  background:
+    linear-gradient(90deg, rgba(8, 12, 20, 0.86) 0%, rgba(8, 12, 20, 0.62) 38%, rgba(8, 12, 20, 0.12) 72%, rgba(8, 12, 20, 0) 100%),
+    linear-gradient(0deg, rgba(8, 12, 20, 0.7) 0%, rgba(8, 12, 20, 0) 55%),
+    linear-gradient(180deg, rgba(8, 12, 20, 0.55) 0%, rgba(8, 12, 20, 0) 28%);
   pointer-events: none;
   z-index: 1;
 }
@@ -38,7 +52,7 @@
 .hero-soe-header {
   position: relative;
   z-index: 2;
-  max-width: 860px;
+  max-width: 760px;
   text-align: left;
 }
 
@@ -55,22 +69,24 @@
 
 .hero-soe-title {
   font-family: var(--font-heading, inherit) !important;
-  font-size: clamp(2.4rem, 4.2vw, 3.5rem);
-  font-weight: 900;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.4rem, 4.4vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
   color: #FFFFFF;
-  line-height: 1.15;
-  margin: 0 0 1rem 0;
+  line-height: 1.04;
+  margin: 0 0 1.25rem 0;
   text-transform: none;
+  text-wrap: balance;
 }
 
 .hero-soe-subtitle {
   font-family: var(--font-body, inherit) !important;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: #94A3B8;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: #D5DEE9;
   margin: 0;
-  max-width: 720px;
+  max-width: 62ch;
+  text-wrap: pretty;
 }
 
 .hero-soe-actions {
@@ -82,7 +98,12 @@
 
 @media (max-width: 768px) {
   .hero-soe-section {
-    padding: 6.5rem 0 3.5rem;
+    min-height: clamp(420px, 70vh, 560px);
+    padding: 7rem 0 2.75rem;
+  }
+  .hero-soe-bg-overlay {
+    background:
+      linear-gradient(0deg, rgba(8, 12, 20, 0.9) 0%, rgba(8, 12, 20, 0.55) 55%, rgba(8, 12, 20, 0.35) 100%);
   }
   .hero-soe-title {
     font-size: clamp(2rem, 7vw, 2.75rem);
@@ -103,6 +124,23 @@
   color: #FFFFFF;
   padding: 6.5rem 0 2rem;
   overflow: hidden;
+}
+
+/* Photo plane for the full-height hero (moved off the section so it can drift). */
+.hero-modern__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-modern__bg {
+  position: absolute;
+  inset: -6% 0;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
 }
 
 .hero-modern--compact {

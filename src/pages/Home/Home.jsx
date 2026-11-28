@@ -45,17 +45,17 @@ export default function Home() {
         <div className="container relative z-10">
           <div className="home-about__grid">
             <div className="home-about__content">
-              <h2 className="home-about__title">
+              <h2 className="home-about__title" data-reveal="up">
                 Independent Engineering Rigour & Integrity
               </h2>
-              <p className="home-about__lead">
+              <p className="home-about__lead" data-reveal="up" style={{ '--reveal-delay': '80ms' }}>
                 PowerMitt Consulting Pty Ltd is an independent electrical power engineering advisory based in Perth, Western Australia. Our leadership combines several decades of technical depth across utility, power generation, transmission, industrial, mining, and renewable energy sectors.
               </p>
-              <p>
+              <p data-reveal="up" style={{ '--reveal-delay': '140ms' }}>
                 Working collaboratively with owners, EPC contractors and equipment vendors, our recommendations are driven strictly by engineering physics, system reliability, regulatory compliance, and total lifecycle asset value.
               </p>
 
-              <div className="home-about__checklist">
+              <div className="home-about__checklist" data-reveal="stagger" style={{ '--reveal-delay': '200ms' }}>
                 <div className="home-about__check-item">
                   <CheckCircle2 size={18} className="text-[#1F5FD6] shrink-0" />
                   <span>100% vendor-neutral power systems analysis & verified models</span>
@@ -72,7 +72,7 @@ export default function Home() {
             </div>
 
             <div className="home-about__media">
-              <div className="home-about__card">
+              <div className="home-about__card" data-reveal="wipe">
                 <div className="home-about__img-wrap">
                   <img
                     src={getAssetUrl('/assets/images/hero-about.jpg')}
@@ -99,7 +99,7 @@ export default function Home() {
             subtitle="Delivering specialised power system studies, design verification, and grid integration for demanding resources, utilities, and infrastructure."
           />
 
-          <div className="home-industries__grid">
+          <div className="home-industries__grid" data-reveal="stagger">
             {industries.map((ind) => {
               const isGreenSector = ind.id === 'energy-utilities';
               return (

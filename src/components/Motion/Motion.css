@@ -1,0 +1,97 @@
+/* ============================================
+   Scroll motion. Hidden states apply only under .motion-ready,
+   so prerendered / no-JS HTML is always fully visible.
+   ============================================ */
+
+:root {
+  --motion-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-dur: 900ms;
+  --motion-rise: 22px;
+}
+
+/* ── Rise (default) ── */
+.motion-ready [data-reveal='up']:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, var(--motion-rise), 0);
+}
+
+.motion-ready [data-reveal='up']:not(.is-settled) {
+  transition:
+    opacity var(--motion-dur) var(--motion-ease) var(--reveal-delay, 0ms),
+    transform var(--motion-dur) var(--motion-ease) var(--reveal-delay, 0ms);
+}
+
+/* ── Fade ── */
+.motion-ready [data-reveal='fade']:not(.is-revealed) {
+  opacity: 0;
+}
+
+.motion-ready [data-reveal='fade']:not(.is-settled) {
+  transition: opacity 1100ms var(--motion-ease) var(--reveal-delay, 0ms);
+}
+
+/* ── Wipe (media): uncovers bottom to top. The negative insets leave room for
+   the frame's own shadow so nothing pops in when the wipe completes. ── */
+.motion-ready [data-reveal='wipe']:not(.is-revealed) {
+  clip-path: inset(100% -64px -64px -64px);
+}
+
+.motion-ready [data-reveal='wipe']:not(.is-settled) {
+  clip-path: inset(-64px -64px -64px -64px);
+  transition: clip-path 1200ms var(--motion-ease) var(--reveal-delay, 0ms);
+}
+
+.motion-ready [data-reveal='wipe']:not(.is-settled) img {
+  transition: transform 1600ms var(--motion-ease) var(--reveal-delay, 0ms);
+}
+
+.motion-ready [data-reveal='wipe']:not(.is-revealed) img {
+  transform: scale(1.08);
+}
+
+/* ── Stagger (children in sequence, 70ms apart) ── */
+.motion-ready [data-reveal='stagger']:not(.is-revealed) > * {
+  opacity: 0;
+  transform: translate3d(0, var(--motion-rise), 0);
+}
+
+.motion-ready [data-reveal='stagger']:not(.is-settled) > * {
+  transition:
+    opacity var(--motion-dur) var(--motion-ease),
+    transform var(--motion-dur) var(--motion-ease);
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--reveal-i, 0) * 70ms);
+}
+
+/* Once an entrance has played, JS adds .is-settled and these transition rules
+   drop away, handing hover/press transitions back to each component. */
+
+/* ── Parallax layer ── */
+[data-parallax] {
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.12);
+  will-change: transform;
+}
+
+/* ── Reduced motion: keep the fade that carries comprehension, drop movement ── */
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-reveal]:not(.is-revealed),
+  .motion-ready [data-reveal='stagger']:not(.is-revealed) > * {
+    transform: none;
+  }
+
+  .motion-ready [data-reveal='wipe']:not(.is-revealed) {
+    clip-path: none;
+    opacity: 0;
+  }
+
+  .motion-ready [data-reveal]:not(.is-settled),
+  .motion-ready [data-reveal='stagger']:not(.is-settled) > * {
+    transition: opacity 400ms ease-out;
+    transition-delay: 0ms;
+  }
+
+  .motion-ready [data-reveal='wipe'] img,
+  [data-parallax] {
+    transform: none;
+    transition: none;
+  }
+}

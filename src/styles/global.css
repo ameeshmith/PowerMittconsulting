@@ -593,3 +593,22 @@ section.section--navy p {
 .projects-advisory-callout__badge {
   display: none !important;
 }
+/* ── Typographic + browser-surface polish ── */
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: rgba(2, 132, 199, 0.2);
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #0284C7;
+  outline-offset: 3px;
+  border-radius: 4px;
+}

@@ -349,25 +349,25 @@ export default function PowerSystems() {
         bgImage="/assets/images/power-systems-hero.jpg"
         label="Services / Electrical Power Systems"
         title="Electrical Power Systems Engineering"
-        subtitle="Specialised power systems engineering for complex industrial and energy infrastructure — from analytical modeling and detailed design to grid integration and asset reliability."
+        subtitle="Specialised power systems engineering for complex industrial and energy infrastructure: from analytical modelling and detailed design to grid integration and asset reliability."
       />
 
       {/* Introduction */}
       <section>
         <div className="container">
           <div className="service-detail__intro">
-            <div className="service-detail__intro-text">
+            <div className="service-detail__intro-text" data-reveal="up">
               <span className="label">Overview</span>
               <h2>Power System Engineering Expertise</h2>
               <hr className="divider" />
               <p>
-                PowerMitt provides specialist electrical power system engineering services for complex industrial, mining, energy, and infrastructure projects. Our capabilities cover the full spectrum of power system engineering — from early-stage studies and concept development through to detailed design, equipment specification, and commissioning support.
+                PowerMitt provides specialist electrical power system engineering services for complex industrial, mining, energy, and infrastructure projects. Our capabilities cover the full spectrum of power system engineering, from early-stage studies and concept development through to detailed design, equipment specification, and commissioning support.
               </p>
               <p>
-                We deliver technically rigorous power system analysis and design solutions that address the real challenges of industrial power systems — including high-fault-level networks, large motor loads, complex protection schemes, and grid integration requirements.
+                We deliver technically rigorous power system analysis and design solutions that address the real challenges of industrial power systems, including high-fault-level networks, large motor loads, complex protection schemes, and grid integration requirements.
               </p>
             </div>
-            <div className="service-detail__sidebar">
+            <div className="service-detail__sidebar" data-reveal="up" style={{ '--reveal-delay': '150ms' }}>
               <h4>Key Technologies</h4>
               <ul>
                 <li>HV/LV Switchgear</li>
@@ -390,7 +390,7 @@ export default function PowerSystems() {
           <div className="pss-hub-grid">
 
             {/* Left Column: 01, 03, 05 */}
-            <div className="pss-hub-col pss-hub-col--left">
+            <div className="pss-hub-col pss-hub-col--left" data-reveal="stagger">
 
               {/* Card 01 */}
               <article className="pss-card">
@@ -449,7 +449,7 @@ export default function PowerSystems() {
             </div>
 
             {/* Center Column: Hub Card + Transmission Graphic */}
-            <div className="pss-hub-col pss-hub-col--center">
+            <div className="pss-hub-col pss-hub-col--center" data-reveal="stagger" style={{ '--reveal-delay': '120ms' }}>
               <div className="pss-center-card">
                 <span className="pss-corner pss-corner--tl" />
                 <span className="pss-corner pss-corner--tr" />
@@ -470,7 +470,7 @@ export default function PowerSystems() {
             </div>
 
             {/* Right Column: 02, 04, 06 */}
-            <div className="pss-hub-col pss-hub-col--right">
+            <div className="pss-hub-col pss-hub-col--right" data-reveal="stagger" style={{ '--reveal-delay': '240ms' }}>
 
               {/* Card 02 */}
               <article className="pss-card">

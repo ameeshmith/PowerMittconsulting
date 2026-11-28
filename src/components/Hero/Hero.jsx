@@ -29,23 +29,52 @@ export default function Hero({
   const imageUrl = getAssetUrl(bgImage || defaultBg);
   const heroRef = useRef(null);
 
+  const handleMouseMove = useCallback((e) => {
+    if (!heroRef.current) return;
+    const rect = heroRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    heroRef.current.style.setProperty('--hero-mouse-x', `${x}px`);
+    heroRef.current.style.setProperty('--hero-mouse-y', `${y}px`);
+  }, []);
+
+  // Track global cursor coordinates for ambient spotlight follower
+  useEffect(() => {
+    // Inner-page headers never rendered this before the hooks moved above the early return.
+    if (hasNebula || isSOEHeader) return undefined;
+    const handleGlobalMouseMove = (e) => {
+      document.documentElement.style.setProperty('--global-mouse-x', `${e.clientX}px`);
+      document.documentElement.style.setProperty('--global-mouse-y', `${e.clientY}px`);
+    };
+    window.addEventListener('mousemove', handleGlobalMouseMove, { passive: true });
+    return () => {
+      window.removeEventListener('mousemove', handleGlobalMouseMove);
+    };
+  }, [hasNebula, isSOEHeader]);
+
   // If subpage (not home, not about), render the atmospheric Services main page header style
   if (isSOEHeader) {
     return (
       <section className="hero-soe-section" aria-label={typeof title === 'string' ? title : 'Page Header'}>
-        <div 
-          className="hero-soe-bg"
-          style={{ backgroundImage: `url(${imageUrl})` }}
-          aria-hidden="true"
-        />
+        <div className="hero-soe-media" aria-hidden="true">
+          <div
+            className="hero-soe-bg"
+            data-parallax="0.16"
+            style={{ backgroundImage: `url(${imageUrl})` }}
+          />
+        </div>
         <div className="hero-soe-bg-overlay" aria-hidden="true" />
 
         <div className="container relative z-10">
           <div className="hero-soe-header">
-            <h1 className="hero-soe-title">{title}</h1>
-            {subtitle && <p className="hero-soe-subtitle">{subtitle}</p>}
+            <h1 className="hero-soe-title" data-reveal="up">{title}</h1>
+            {subtitle && (
+              <p className="hero-soe-subtitle" data-reveal="up" style={{ '--reveal-delay': '140ms' }}>
+                {subtitle}
+              </p>
+            )}
             {(primaryCTA || secondaryCTA) && (
-              <div className="hero-soe-actions">
+              <div className="hero-soe-actions" data-reveal="up" style={{ '--reveal-delay': '260ms' }}>
                 {primaryCTA && (
                   <Link to={primaryLink} className="hero-modern__btn-primary">
                     {primaryCTA} <ArrowRight size={15} />
@@ -64,35 +93,22 @@ export default function Hero({
     );
   }
 
-  const handleMouseMove = useCallback((e) => {
-    if (!heroRef.current) return;
-    const rect = heroRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    heroRef.current.style.setProperty('--hero-mouse-x', `${x}px`);
-    heroRef.current.style.setProperty('--hero-mouse-y', `${y}px`);
-  }, []);
-
-  // Track global cursor coordinates for ambient spotlight follower
-  useEffect(() => {
-    if (hasNebula) return;
-    const handleGlobalMouseMove = (e) => {
-      document.documentElement.style.setProperty('--global-mouse-x', `${e.clientX}px`);
-      document.documentElement.style.setProperty('--global-mouse-y', `${e.clientY}px`);
-    };
-    window.addEventListener('mousemove', handleGlobalMouseMove, { passive: true });
-    return () => {
-      window.removeEventListener('mousemove', handleGlobalMouseMove);
-    };
-  }, [hasNebula]);
-
   return (
     <section
       ref={heroRef}
       onMouseMove={handleMouseMove}
       className={`hero-modern ${isCompact ? 'hero-modern--compact' : 'hero-modern--editorial'} ${hasNebula ? 'hero-modern--nebula' : ''}`}
-      style={hasNebula ? { backgroundColor: '#09090b' } : { backgroundImage: `url(${imageUrl})` }}
+      style={hasNebula ? { backgroundColor: '#09090b' } : undefined}
     >
+      {!hasNebula && (
+        <div className="hero-modern__media" aria-hidden="true">
+          <div
+            className="hero-modern__bg"
+            data-parallax="0.14"
+            style={{ backgroundImage: `url(${imageUrl})` }}
+          />
+        </div>
+      )}
       {/* Dynamic Background: WebGL Nebula on Landing Page, clean photo overlay otherwise */}
       {hasNebula ? (
         <Suspense fallback={null}>
@@ -104,7 +120,7 @@ export default function Hero({
 
       <div className="container hero-modern__container">
         <div className="hero-modern__center-wrap">
-          <h1 className="hero-modern__title">
+          <h1 className="hero-modern__title" data-reveal="up">
             {title || (
               <>
                 Where Power <br />
@@ -115,7 +131,7 @@ export default function Hero({
 
           {/* Sequence Item 3: Statistics bar directly below title with no big gaps */}
           {stats && stats.length > 0 && (
-            <div className="hero-modern__stats-bar">
+            <div className="hero-modern__stats-bar" data-reveal="up" style={{ '--reveal-delay': '160ms' }}>
               <div className="hero-modern__stats-inner">
                 {stats.map((stat, i) => (
                   <div key={i} className="hero-modern__stat-item">
@@ -130,7 +146,7 @@ export default function Hero({
 
           {/* Sequence Item 4: Subtitle & Action buttons on the right */}
           {(subtitle || primaryCTA || secondaryCTA) && (
-            <div className="hero-modern__bottom-row">
+            <div className="hero-modern__bottom-row" data-reveal="up" style={{ '--reveal-delay': '300ms' }}>
               {subtitle && (
                 <p className="hero-modern__subtitle">
                   {subtitle}

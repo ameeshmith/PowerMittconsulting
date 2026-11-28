@@ -4,6 +4,7 @@ import ScrollToTop from './hooks/useScrollToTop';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
 import PageLoader from './components/PageLoader/PageLoader';
+import Motion from './components/Motion/Motion';
 
 // Lazy-loaded route components for optimal performance & code splitting
 const Home = lazy(() => import('./pages/Home/Home'));
@@ -32,6 +33,7 @@ export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ScrollToTop />
+      <Motion />
       <Navbar />
       <Suspense fallback={<PageLoader />}>
         <Routes>
