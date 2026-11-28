@@ -7,9 +7,9 @@ export default function NotFound() {
     <main className="not-found-page">
       <div className="not-found__container">
         <div className="not-found__code">404</div>
-        <h1 className="not-found__title">Page Not Found</h1>
+        <h1 className="not-found__title">Open circuit</h1>
         <p className="not-found__subtitle">
-          The page you're looking for doesn't exist or has been moved. Let's get you back on track.
+          Page not found. That address isn't connected to anything, but the rest of the grid is live. Let's get you back on it.
         </p>
         <div className="not-found__actions">
           <Link to="/" className="btn btn--primary">

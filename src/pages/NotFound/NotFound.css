@@ -99,3 +99,15 @@
   border-color: rgba(0, 102, 255, 0.4);
   transform: translateY(-2px);
 }
+
+/* The 404 sits on a dark ground, so the outline button needs light ink. */
+.not-found-page .btn--outline {
+  color: #F1F5F9;
+  border-color: rgba(241, 245, 249, 0.45);
+}
+
+.not-found-page .btn--outline:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+  border-color: #F1F5F9;
+}

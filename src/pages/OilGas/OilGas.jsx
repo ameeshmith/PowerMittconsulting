@@ -21,7 +21,7 @@ export default function OilGas() {
             <div className="service-detail__intro-text" data-reveal="up">
               <span className="label">Offshore Capability</span>
               <h2>Practical Offshore Electrical Engineering</h2>
-              <hr className="divider" />
+              <hr className="divider" data-reveal="draw" />
               <p>
                 PowerMitt Consulting brings practical offshore electrical engineering experience gained through support of major offshore developments and modifications in Australia and internationally.
               </p>

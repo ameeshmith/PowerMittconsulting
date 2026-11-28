@@ -5,6 +5,7 @@ import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
 import PageLoader from './components/PageLoader/PageLoader';
 import Motion from './components/Motion/Motion';
+import './components/Brand/Brand.css';
 
 // Lazy-loaded route components for optimal performance & code splitting
 const Home = lazy(() => import('./pages/Home/Home'));

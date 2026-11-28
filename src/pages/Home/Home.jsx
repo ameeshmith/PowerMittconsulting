@@ -5,6 +5,7 @@ import Hero from '../../components/Hero/Hero';
 import SectionHeader from '../../components/SectionHeader/SectionHeader';
 import CTABanner from '../../components/CTABanner/CTABanner';
 import DarkHalftoneBackground from '../../components/UI/DarkHalftoneBackground';
+import BrandMark from '../../components/Brand/BrandMark';
 import { industries } from '../../data/industries';
 import { getAssetUrl } from '../../utils/assetPath';
 import './Home.css';
@@ -86,6 +87,26 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* === MANIFESTO: the one-line brand position === */}
+      <section className="home-manifesto" aria-label="Our position">
+        <div className="home-manifesto__mark" aria-hidden="true">
+          <div data-parallax="0.1">
+            <BrandMark />
+          </div>
+        </div>
+        <div className="container">
+          <div className="home-manifesto__inner">
+            <span className="brand-rule brand-rule--wide" data-reveal="draw" aria-hidden="true" />
+            <p className="home-manifesto__statement" data-reveal="up">
+              Driven by physics, <span>not by suppliers.</span>
+            </p>
+            <p className="home-manifesto__note" data-reveal="up" style={{ '--reveal-delay': '140ms' }}>
+              Independent electrical power engineering from Perth, Western Australia.
+            </p>
           </div>
         </div>
       </section>

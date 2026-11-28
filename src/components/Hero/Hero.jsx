@@ -67,7 +67,8 @@ export default function Hero({
 
         <div className="container relative z-10">
           <div className="hero-soe-header">
-            <h1 className="hero-soe-title" data-reveal="up">{title}</h1>
+            <span className="brand-rule" data-reveal="draw" aria-hidden="true" />
+            <h1 className="hero-soe-title" data-reveal="up" style={{ '--reveal-delay': '80ms' }}>{title}</h1>
             {subtitle && (
               <p className="hero-soe-subtitle" data-reveal="up" style={{ '--reveal-delay': '140ms' }}>
                 {subtitle}

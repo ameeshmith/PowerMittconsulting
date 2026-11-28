@@ -359,7 +359,7 @@ export default function PowerSystems() {
             <div className="service-detail__intro-text" data-reveal="up">
               <span className="label">Overview</span>
               <h2>Power System Engineering Expertise</h2>
-              <hr className="divider" />
+              <hr className="divider" data-reveal="draw" />
               <p>
                 PowerMitt provides specialist electrical power system engineering services for complex industrial, mining, energy, and infrastructure projects. Our capabilities cover the full spectrum of power system engineering, from early-stage studies and concept development through to detailed design, equipment specification, and commissioning support.
               </p>

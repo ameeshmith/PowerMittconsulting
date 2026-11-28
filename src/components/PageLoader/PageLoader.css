@@ -46,3 +46,7 @@
     transform: rotate(360deg);
   }
 }
+
+.page-loader__mark {
+  width: 72px;
+}

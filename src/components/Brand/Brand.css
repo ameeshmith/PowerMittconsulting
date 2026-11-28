@@ -1,0 +1,127 @@
+/* ============================================
+   PowerMitt brand layer
+   Signature: the "rule", a fine navy-to-teal line that draws itself.
+   Motif: the faceted hexagon from the logo.
+   ============================================ */
+
+.brand-mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ── The rule ── */
+.brand-rule {
+  display: block;
+  width: 56px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--gradient-brand);
+  transform-origin: left center;
+  margin: 0 0 1.5rem;
+}
+
+.brand-rule--wide {
+  width: min(240px, 40vw);
+  height: 2px;
+}
+
+/* ── Manifesto band (Home) ── */
+.home-manifesto {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 11vw, 9rem) 0;
+  background:
+    radial-gradient(ellipse 70% 90% at 85% 10%, rgba(20, 184, 166, 0.14), transparent 60%),
+    radial-gradient(ellipse 60% 80% at 10% 100%, rgba(42, 91, 215, 0.2), transparent 65%),
+    linear-gradient(160deg, #081426 0%, #0A1D36 55%, #08202A 100%);
+  color: #F8FAFC;
+  isolation: isolate;
+}
+
+.home-manifesto__mark {
+  position: absolute;
+  right: -6%;
+  top: 50%;
+  width: clamp(320px, 46vw, 640px);
+  margin-top: calc(clamp(320px, 46vw, 640px) / -2);
+  opacity: 0.32;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-manifesto__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+}
+
+.home-manifesto__statement {
+  font-family: var(--font-heading);
+  font-size: clamp(2.35rem, 5.4vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #FFFFFF !important;
+  margin: 0 0 1.75rem;
+  text-wrap: balance;
+}
+
+.home-manifesto__statement span {
+  color: rgba(226, 232, 240, 0.5);
+}
+
+.home-manifesto__note {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(203, 213, 225, 0.8);
+  margin: 0;
+  max-width: 46ch;
+}
+
+/* ── Branded loader ── */
+.brand-mark--draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: brandDraw 1.6s var(--ease-out, ease-out) infinite alternate;
+}
+
+.brand-mark--draw path:nth-child(2) { animation-delay: 0.12s; }
+.brand-mark--draw path:nth-child(3) { animation-delay: 0.24s; }
+.brand-mark--draw path:nth-child(4) { animation-delay: 0.36s; }
+
+@keyframes brandDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark--draw path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── Footer watermark ── */
+.footer__mark {
+  position: absolute;
+  right: -4%;
+  bottom: -14%;
+  width: clamp(240px, 26vw, 400px);
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 768px) {
+  .home-manifesto__mark {
+    right: -30%;
+    opacity: 0.2;
+  }
+
+  .footer__mark {
+    right: -8%;
+    bottom: 4%;
+    opacity: 0.14;
+  }
+}

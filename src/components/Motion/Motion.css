@@ -21,6 +21,15 @@
     transform var(--motion-dur) var(--motion-ease) var(--reveal-delay, 0ms);
 }
 
+/* ── Draw (the brand rule): grows from the left ── */
+.motion-ready [data-reveal='draw']:not(.is-revealed) {
+  transform: scaleX(0);
+}
+
+.motion-ready [data-reveal='draw']:not(.is-settled) {
+  transition: transform 1100ms var(--motion-ease) var(--reveal-delay, 0ms);
+}
+
 /* ── Fade ── */
 .motion-ready [data-reveal='fade']:not(.is-revealed) {
   opacity: 0;

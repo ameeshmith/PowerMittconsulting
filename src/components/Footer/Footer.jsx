@@ -1,3 +1,4 @@
+import BrandMark from '../Brand/BrandMark';
 import { Link } from 'react-router-dom';
 import { getAssetUrl } from '../../utils/assetPath';
 import { MapPin, Mail } from 'lucide-react';
@@ -6,6 +7,9 @@ import './Footer.css';
 export default function Footer() {
   return (
     <footer className="footer">
+      <div className="footer__mark" aria-hidden="true">
+        <BrandMark />
+      </div>
       <div className="footer__inner container container--wide">
         <div className="footer__grid">
           {/* Brand Column */}
@@ -18,7 +22,7 @@ export default function Footer() {
               />
             </Link>
             <p className="footer__tagline">
-              Powering Sustainable Industry Through Engineering Excellence. Specialist electrical power systems & energy transition advisory.
+              Independent power systems and energy transition engineering, from Perth to the grid and the site.
             </p>
             <div className="footer__contact-info">
               <span className="footer__contact-item">
