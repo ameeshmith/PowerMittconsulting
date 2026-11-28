@@ -45,6 +45,10 @@ export default function Contact() {
       e.company = 'Company cannot exceed 100 characters';
     }
 
+    if (form.industry && !industryOptions.includes(form.industry)) e.industry = 'Please choose one of the listed options';
+    if (form.service && !serviceOptions.includes(form.service)) e.service = 'Please choose one of the listed options';
+    if (form.stage && !stageOptions.includes(form.stage)) e.stage = 'Please choose one of the listed options';
+
     const trimmedMessage = form.message.trim();
     if (!trimmedMessage) e.message = 'Message is required';
     else if (trimmedMessage.length < 10) e.message = 'Please provide a message of at least 10 characters';

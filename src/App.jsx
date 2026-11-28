@@ -24,7 +24,11 @@ const Industrial = lazy(() => import('./pages/Industrial/Industrial'));
 const Projects = lazy(() => import('./pages/Projects/Projects'));
 const Insights = lazy(() => import('./pages/Insights/Insights'));
 const InsightDetail = lazy(() => import('./pages/InsightDetail/InsightDetail'));
-const Admin = lazy(() => import('./pages/Admin/Admin'));
+// The author portal's passcode check runs in the browser, so on a public static site it is
+// not real access control. It is therefore excluded from production builds unless
+// VITE_ENABLE_ADMIN=true is set at build time.
+const ADMIN_ENABLED = import.meta.env.DEV || import.meta.env.VITE_ENABLE_ADMIN === 'true';
+const Admin = ADMIN_ENABLED ? lazy(() => import('./pages/Admin/Admin')) : null;
 const Contact = lazy(() => import('./pages/Contact/Contact'));
 const NotFound = lazy(() => import('./pages/NotFound/NotFound'));
 
@@ -54,7 +58,7 @@ export default function App() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/insights" element={<Insights />} />
           <Route path="/insights/:slug" element={<InsightDetail />} />
-          <Route path="/admin" element={<Admin />} />
+          {ADMIN_ENABLED && <Route path="/admin" element={<Admin />} />}
           <Route path="/energy-transition" element={<Navigate to="/services/energy-transition" replace />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
